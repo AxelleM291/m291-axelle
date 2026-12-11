@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+<title>Feuilles alternes</title>
+<path d="M40 78 L40 4" stroke="#5B4636" stroke-width="3" stroke-linecap="round"/><ellipse cx="27" cy="66" rx="12" ry="5.5" transform="rotate(-20 27 66)" fill="#A9D18E" stroke="#0F1115" stroke-width="2" stroke-linejoin="round"/><ellipse cx="27" cy="34" rx="12" ry="5.5" transform="rotate(-20 27 34)" fill="#A9D18E" stroke="#0F1115" stroke-width="2" stroke-linejoin="round"/><ellipse cx="53" cy="50" rx="12" ry="5.5" transform="rotate(20 53 50)" fill="#A9D18E" stroke="#0F1115" stroke-width="2" stroke-linejoin="round"/><ellipse cx="53" cy="18" rx="12" ry="5.5" transform="rotate(20 53 18)" fill="#A9D18E" stroke="#0F1115" stroke-width="2" stroke-linejoin="round"/>
+</svg>

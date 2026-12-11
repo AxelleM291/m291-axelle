@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fiche d'un arbre ou arbuste de nos régions : photo, description et caractéristiques des feuilles pour le reconnaître.">
+  <!-- Le titre est remplacé par le nom de l'arbre une fois les données chargées (app.js) -->
+  <title>Arboris — Arbre</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header-site">
+    <a class="logo" href="index.html">Arboris</a>
+  </header>
+
+  <!-- Écran « arbre » du brief : app.js lit l'id dans l'adresse (arbre.html?id=3)
+       et remplit cette zone depuis data.json -->
+  <main id="fiche-arbre" class="contenu-principal" aria-live="polite">
+    <p class="etat etat-chargement">Chargement de l'arbre en cours...</p>
+  </main>
+
+  <footer class="footer-site">
+    <p>© 2026 — Axelle · Projet pédagogique réalisé dans le cadre du CPNV.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

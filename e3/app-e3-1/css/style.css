@@ -94,7 +94,9 @@ img {
 
 /* Focus clavier visible (contraste 18,90:1) */
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
   outline: 3px solid var(--color-text);
   outline-offset: 3px;
   box-shadow: 0 0 0 6px var(--color-accent);
@@ -104,9 +106,21 @@ button:focus-visible {
    Header
    ------------------------- */
 
+/* Header fixe : reste collé en haut de l'écran pendant le défilement.
+   z-index 10 : au-dessus des cartes, mais sous les boîtes de dialogue (z-index 20). */
 .header-site {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   padding: var(--space-3) var(--space-4);
   background-color: var(--color-text);
+}
+
+/* Les liens d'ancre (#resultats, #filtres) s'arrêtent sous le header au lieu de passer dessous */
+html {
+  scroll-padding-top: 5rem;
+  /* Défilement doux (et rapide) vers les ancres, ex. « Rechercher » → #resultats */
+  scroll-behavior: smooth;
 }
 
 .logo {
@@ -187,6 +201,42 @@ button:focus-visible {
 }
 
 /* Action secondaire : lien souligné, moins visible que le bouton principal */
+/* Confirmation après « Supprimer les filtres » : apparaît en fondu puis s'efface.
+   La place est réservée (min-height) pour que la page ne saute pas. */
+.message-filtres {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.message-filtres.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Clic sur « Supprimer les filtres » : le texte passe au vert un court instant.
+   Vert foncé (et non l'accent clair) pour rester lisible sur fond blanc. */
+.btn-secondaire.clic {
+  animation: flash-vert 0.45s ease-out;
+}
+
+/* Le texte ET le soulignement passent au vert foncé, chacun avec sa propre propriété.
+   Pas d'étape 100 % : chacun revient en douceur à SA valeur normale
+   (texte : gris, ou noir au survol ; soulignement : vert clair au survol).
+   Ne pas utiliser currentColor ici : le soulignement suivrait le texte vers le noir. */
+@keyframes flash-vert {
+  0%,
+  40% {
+    color: #2E7D32;
+    text-decoration-color: #2E7D32;
+  }
+}
+
 .btn-secondaire {
   display: flex;
   align-items: center;
@@ -221,6 +271,87 @@ button:focus-visible {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
+}
+
+/* e3-4 : champ de recherche et formulaire de contact */
+.recherche,
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.recherche {
+  margin-bottom: var(--space-4);
+}
+
+.recherche label,
+.formulaire label {
+  font-weight: 600;
+}
+
+.recherche input,
+.formulaire input,
+.formulaire textarea {
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.contact {
+  max-width: 600px;
+  margin-top: var(--space-6);
+}
+
+.formulaire button {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.confirmation {
+  padding: var(--space-3);
+  border-left: 4px solid var(--color-accent);
+  background-color: var(--color-surface-alt);
+  font-weight: 600;
+}
+
+/* e3-3 : messages d'état (chargement, vide, erreur) sur toute la largeur de la grille */
+.etat {
+  grid-column: 1 / -1;
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-alt);
+  text-align: center;
+}
+
+.etat a {
+  color: var(--color-text);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.etat-chargement {
+  border-style: dashed;
+  color: var(--color-text-muted);
+}
+
+.etat-vide {
+  font-weight: 600;
+}
+
+.etat-erreur {
+  border-color: #B3261E; /* rouge foncé pour signaler l'alerte */
+  background-color: #FCEEEE;
+  color: #8C1D18;
+  font-weight: 600;
 }
 
 .carte {
@@ -379,34 +510,91 @@ body:has(.dialogue-fond:target) {
   font-size: var(--text-lg);
 }
 
-/* Illustration du critère */
-.illustration-critere {
-  margin: 0 0 var(--space-4);
-  padding: var(--space-3);
-  background-color: var(--color-surface-alt);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-card);
+/* Petite mention sous les critères qui ne concernent que les feuilles planes */
+.mention-feuille {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
 }
 
-/* Emplacement provisoire tant que les schémas ne sont pas dessinés */
-.illustration-vide {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 16 / 9;
-  max-height: 230px;
-  margin: 0 auto;
-  border: 2px dashed var(--color-border-light);
-  border-radius: var(--radius-card);
-  color: var(--color-text-muted);
+/* Message affiché uniquement quand on cherche un conifère */
+.note-aiguilles {
+  display: none;
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border-left: 4px solid var(--color-accent);
+  background-color: var(--color-surface-alt);
   font-size: var(--text-sm);
 }
 
-.illustration-critere figcaption {
-  margin-top: var(--space-2);
+/* « Aiguilles » coché ET « Feuille plane » non coché :
+   les critères de feuille ne s'appliquent pas aux conifères (valeur null dans data.json),
+   on les grise et on affiche l'explication. */
+.contenu-principal:has(input[name="structure"][value="aiguilles"]:checked):not(:has(input[name="structure"][value="feuille-plane"]:checked)) .critere-feuille {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.contenu-principal:has(input[name="structure"][value="aiguilles"]:checked):not(:has(input[name="structure"][value="feuille-plane"]:checked)) .note-aiguilles {
+  display: block;
+}
+
+/* Conseil d'observation en haut de chaque boîte de critère */
+.aide-critere {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3);
+  background-color: var(--color-surface-alt);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-card);
   color: var(--color-text-muted);
-  font-size: 0.85rem;
-  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Option avec schéma : [case] [schéma] [nom + définition] */
+.option-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.option-texte strong {
+  font-weight: 700;
+}
+
+.option-texte small {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.options .option-illustree img {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+}
+
+/* Nombre de filtres appliqués, affiché dans le bouton « Filtrer la sélection » */
+.nb-filtres {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  margin-left: var(--space-2);
+  padding: 0 var(--space-1);
+  border-radius: 999px;
+  background-color: var(--color-text);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.nb-filtres[hidden] {
+  display: none;
 }
 
 /* Options à cocher */
@@ -501,6 +689,122 @@ body:has(.dialogue-fond:target) {
 }
 
 /* -------------------------
+   Page d'un arbre (arbre.html) — reprend la maquette « audacieuse »
+   [←] Nom de l'arbre / photo / infos (wireframe mobile)
+   ------------------------- */
+
+.page-arbre-entete {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+/* Bouton retour en vert (couleur d'accent, comme « Filtrer la sélection ») :
+   flèche noire sur vert = contraste 10,98:1 */
+.page-arbre-entete .dialogue-retour {
+  flex-shrink: 0;
+  background-color: var(--color-accent);
+}
+
+/* Survol : même inversion que les autres boutons (fond noir, flèche verte) */
+.page-arbre-entete .dialogue-retour:hover {
+  background-color: var(--color-text);
+  color: var(--color-accent);
+}
+
+.page-arbre-entete h1 {
+  font-size: clamp(1.8rem, 7vw, var(--text-h1));
+  line-height: 1.1;
+}
+
+.page-arbre-contenu {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.page-arbre-photo {
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--color-surface-alt);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.page-arbre-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-bottom: var(--border);
+}
+
+.page-arbre-photo figcaption {
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.page-arbre-infos {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.infos-bloc {
+  padding: var(--space-4) var(--space-3);
+  background-color: var(--color-surface-alt);
+  border: var(--border);
+  border-radius: var(--radius-card);
+}
+
+.infos-bloc h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.infos-bloc .hauteur {
+  margin-top: var(--space-3);
+}
+
+/* Liste « À reconnaître » : [schéma] critère / valeur */
+.caracteristiques {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.caracteristiques li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-card);
+}
+
+.caracteristiques img {
+  flex-shrink: 0;
+}
+
+.caracteristiques span {
+  display: flex;
+  flex-direction: column;
+}
+
+.caracteristiques small {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.caracteristiques strong {
+  font-size: var(--text-base);
+}
+
+/* -------------------------
    Footer
    ------------------------- */
 
@@ -545,6 +849,17 @@ body:has(.dialogue-fond:target) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  /* Page arbre : photo à gauche, informations à droite */
+  .page-arbre-contenu {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .page-arbre-photo {
+    position: sticky;
+    top: 6rem; /* reste visible sous le header pendant qu'on lit les infos */
+  }
+
   .dialogue {
     padding: var(--space-5);
   }
@@ -555,6 +870,11 @@ body:has(.dialogue-fond:target) {
    ------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
+  /* Pas de défilement animé pour les personnes sensibles au mouvement */
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arboris permet d'identifier les arbres et arbustes de nos régions grâce aux caractéristiques de leurs feuilles.">
+  <title>Arboris — Identifier un arbre</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header-site">
+    <a class="logo" href="index.html">Arboris</a>
+  </header>
+
+  <main class="contenu-principal">
+    <section class="intro" aria-labelledby="titre-accueil">
+      <h1 id="titre-accueil">Identifier un arbre</h1>
+      <p class="intro-texte">Choisissez les caractéristiques de la plante pour trouver les arbres qui correspondent.</p>
+    </section>
+
+    <nav id="filtres" class="actions-filtres" aria-label="Filtres">
+      <!-- Boîtes de dialogue en CSS (:target). Les filtres ne s'appliquent qu'au clic sur Valider ou Rechercher (app.js) -->
+      <a class="btn-primaire" href="#criteres">Filtrer la sélection <span id="nb-filtres" class="nb-filtres" hidden></span></a>
+      <a class="btn-secondaire" href="index.html">Supprimer les filtres</a>
+      <!-- Confirmation discrète après « Supprimer les filtres » (texte ajouté par app.js) -->
+      <p id="message-filtres" class="message-filtres" role="status"></p>
+    </nav>
+
+    <section id="resultats" class="resultats" aria-labelledby="titre-resultats">
+      <h2 id="titre-resultats">Arbres</h2>
+
+      <!-- e3-4 : recherche instantanée (filtre les cartes à chaque lettre tapée) -->
+      <div class="recherche">
+        <label for="recherche">Rechercher un arbre</label>
+        <input type="search" id="recherche" placeholder="Ex : érable, Jura, baies…">
+      </div>
+
+      <section id="liste-cartes" class="cartes-grille" aria-live="polite">
+        <!-- Les cartes seront injectées ici par app.js -->
+      </section>
+    </section>
+
+    <!-- e3-4 : mini-formulaire de contact (envoi intercepté par app.js) -->
+    <section class="contact" aria-labelledby="titre-contact">
+      <h2 id="titre-contact">Nous écrire</h2>
+      <form id="form-contact" class="formulaire">
+        <label for="champ-nom">Votre nom</label>
+        <input id="champ-nom" type="text" autocomplete="name" required>
+
+        <label for="champ-message">Votre message</label>
+        <textarea id="champ-message" rows="4" required></textarea>
+
+        <button class="btn-primaire" type="submit">Envoyer</button>
+        <p id="confirmation" class="confirmation" role="status" hidden>✅ Merci, votre message a bien été enregistré.</p>
+      </form>
+    </section>
+
+    <!-- Boîte de dialogue : critères -->
+    <section id="criteres" class="dialogue-fond" aria-labelledby="titre-criteres">
+      <div class="dialogue">
+        <header class="dialogue-entete">
+          <h2 id="titre-criteres">Critères</h2>
+          <a class="dialogue-fermer" href="#filtres" aria-label="Fermer sans appliquer">×</a>
+        </header>
+
+        <nav class="liste-criteres" aria-label="Critères de recherche">
+          <a href="#options-feuille-aiguille">
+            <span>Feuille ou aiguille</span>
+            <span aria-hidden="true">›</span>
+          </a>
+          <!-- critere-feuille : critères qui ne concernent que les feuilles planes (null pour les conifères) -->
+          <a class="critere-feuille" href="#options-type">
+            <span>Type de feuilles <small class="mention-feuille">Feuilles planes uniquement</small></span>
+            <span aria-hidden="true">›</span>
+          </a>
+          <a class="critere-feuille" href="#options-disposition">
+            <span>Disposition sur le rameau <small class="mention-feuille">Feuilles planes uniquement</small></span>
+            <span aria-hidden="true">›</span>
+          </a>
+          <a class="critere-feuille" href="#options-bord">
+            <span>Bord de la feuille <small class="mention-feuille">Feuilles planes uniquement</small></span>
+            <span aria-hidden="true">›</span>
+          </a>
+          <a href="#options-feuillage">
+            <span>Feuillage en hiver</span>
+            <span aria-hidden="true">›</span>
+          </a>
+        </nav>
+
+        <!-- Visible seulement quand « Aiguilles » est coché sans « Feuille plane » (voir style.css) -->
+        <p class="note-aiguilles">
+          Vous cherchez un conifère : les aiguilles n'ont ni type, ni disposition, ni bord à comparer.
+          Ces critères sont donc désactivés. Cochez aussi « Feuille plane » pour les réactiver.
+        </p>
+
+        <a class="btn-primaire dialogue-action" href="#resultats">Rechercher</a>
+      </div>
+    </section>
+
+    <!-- Boîte de dialogue : feuille ou aiguille -->
+    <section id="options-feuille-aiguille" class="dialogue-fond" aria-labelledby="titre-feuille-aiguille">
+      <div class="dialogue">
+        <header class="dialogue-entete">
+          <a class="dialogue-retour" href="#criteres" aria-label="Retour aux critères">←</a>
+          <h2 id="titre-feuille-aiguille">Feuille ou aiguille</h2>
+          <a class="dialogue-fermer" href="#filtres" aria-label="Fermer sans appliquer">×</a>
+        </header>
+
+        <p class="aide-critere">Mesurez la largeur d'une feuille. Les critères de type, de disposition et de bord ne concernent que les feuilles planes.</p>
+
+        <fieldset class="options">
+          <legend>Choisissez une ou plusieurs options</legend>
+          <label class="option-illustree">
+            <input type="checkbox" name="structure" value="aiguilles">
+            <img src="images/criteres/aiguilles.svg" alt="" width="64" height="64">
+            <span class="option-texte"><strong>Aiguilles</strong><small>Feuille fine et étroite, de moins de 5 mm de large (sapin, épicéa, pin…).</small></span>
+          </label>
+          <label class="option-illustree">
+            <input type="checkbox" name="structure" value="feuille-plane">
+            <img src="images/criteres/feuille-plane.svg" alt="" width="64" height="64">
+            <span class="option-texte"><strong>Feuille plane</strong><small>Feuille large et plate, de plus de 5 mm de large.</small></span>
+          </label>
+        </fieldset>
+
+        <a class="btn-primaire dialogue-action" href="#criteres">Valider</a>
+      </div>
+    </section>
+
+    <!-- Boîte de dialogue : type de feuilles -->
+    <section id="options-type" class="dialogue-fond" aria-labelledby="titre-type">
+      <div class="dialogue">
+        <header class="dialogue-entete">
+          <a class="dialogue-retour" href="#criteres" aria-label="Retour aux critères">←</a>
+          <h2 id="titre-type">Type de feuilles</h2>
+          <a class="dialogue-fermer" href="#filtres" aria-label="Fermer sans appliquer">×</a>
+        </header>
+
+        <p class="aide-critere">Astuce : cherchez le bourgeon. Il se trouve toujours à la base de la feuille entière (au pied du pétiole), jamais à la base d'une foliole.</p>
+
+        <fieldset class="options">
+          <legend>Choisissez le type de feuille</legend>
+
+          <div class="groupe-option">
+            <label class="option-illustree">
+              <input type="checkbox" name="type-feuille" value="simple">
+              <img src="images/criteres/simple-pennee.svg" alt="" width="64" height="64">
+              <span class="option-texte"><strong>Feuille simple</strong><small>Une seule feuille, parfois découpée, mais jamais jusqu'à la nervure principale.</small></span>
+            </label>
+            <fieldset class="sous-options">
+              <legend>Forme de la feuille simple</legend>
+              <label class="option-illustree">
+                <input type="checkbox" name="type-feuille-simple" value="pennee">
+                <img src="images/criteres/simple-pennee.svg" alt="" width="64" height="64">
+                <span class="option-texte"><strong>Pennée</strong><small>Les nervures partent de chaque côté de la nervure principale, comme les dents d'un peigne.</small></span>
+              </label>
+              <label class="option-illustree">
+                <input type="checkbox" name="type-feuille-simple" value="palmee">
+                <img src="images/criteres/simple-palmee.svg" alt="" width="64" height="64">
+                <span class="option-texte"><strong>Palmée</strong><small>Les nervures partent du même point et s'écartent comme les doigts d'une main.</small></span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="groupe-option">
+            <label class="option-illustree">
+              <input type="checkbox" name="type-feuille" value="composee">
+              <img src="images/criteres/composee-pennee.svg" alt="" width="64" height="64">
+              <span class="option-texte"><strong>Feuille composée</strong><small>Découpée jusqu'à la nervure principale : elle semble formée de plusieurs petites feuilles, les folioles.</small></span>
+            </label>
+            <fieldset class="sous-options">
+              <legend>Forme de la feuille composée</legend>
+              <label class="option-illustree">
+                <input type="checkbox" name="type-feuille-composee" value="pennee">
+                <img src="images/criteres/composee-pennee.svg" alt="" width="64" height="64">
+                <span class="option-texte"><strong>Pennée</strong><small>Les folioles sont rangées de chaque côté d'un axe central.</small></span>
+              </label>
+              <label class="option-illustree">
+                <input type="checkbox" name="type-feuille-composee" value="palmee">
+                <img src="images/criteres/composee-palmee.svg" alt="" width="64" height="64">
+                <span class="option-texte"><strong>Palmée</strong><small>Les folioles partent toutes du même point, comme les doigts d'une main.</small></span>
+              </label>
+            </fieldset>
+          </div>
+        </fieldset>
+
+        <a class="btn-primaire dialogue-action" href="#criteres">Valider</a>
+      </div>
+    </section>
+
+    <!-- Boîte de dialogue : disposition sur le rameau -->
+    <section id="options-disposition" class="dialogue-fond" aria-labelledby="titre-disposition">
+      <div class="dialogue">
+        <header class="dialogue-entete">
+          <a class="dialogue-retour" href="#criteres" aria-label="Retour aux critères">←</a>
+          <h2 id="titre-disposition">Disposition sur le rameau</h2>
+          <a class="dialogue-fermer" href="#filtres" aria-label="Fermer sans appliquer">×</a>
+        </header>
+
+        <p class="aide-critere">Observez comment les feuilles sont fixées le long du rameau (la petite branche).</p>
+
+        <fieldset class="options">
+          <legend>Choisissez une ou plusieurs options</legend>
+          <label class="option-illustree">
+            <input type="checkbox" name="disposition" value="opposees">
+            <img src="images/criteres/opposees.svg" alt="" width="64" height="64">
+            <span class="option-texte"><strong>Opposées</strong><small>Les feuilles sont fixées par deux, l'une en face de l'autre.</small></span>
+          </label>
+          <label class="option-illustree">
+            <input type="checkbox" name="disposition" value="alternes">
+            <img src="images/criteres/alternes.svg" alt="" width="64" height="64">
+            <span class="option-texte"><strong>Alternes</strong><small>Les feuilles sont fixées une à une, à des hauteurs différentes.</small></span>
+          </label>
+        </fieldset>
+
+        <a class="btn-primaire dialogue-action" href="#criteres">Valider</a>
+      </div>
+    </section>
+
+    <!-- Boîte de dialogue : bord de la feuille -->
+    <section id="options-bord" class="dialogue-fond" aria-labelledby="titre-bord">
+      <div class="dialogue">
+        <header class="dialogue-entete">
+          <a class="dialogue-retour" href="#criteres" aria-label="Retour aux critères">←</a>
+          <h2 id="titre-bord">Bord de la feuille</h2>
+          <a class="dialogue-fermer" href="#filtres" aria-label="Fermer sans appliquer">×</a>
+        </header>
+
+        <p class="aide-critere">Suivez du doigt le contour de la feuille : est-il entaillé, ou seulement bordé de petites dents ?</p>
+
+        <fieldset class="options">
+          <legend>Choisissez le type de bord</legend>
+
+          <div class="groupe-option">
+            <label class="option-illustree">
+              <input type="checkbox" name="bord" value="decoupe">
+              <img src="images/criteres/bord-lobe.svg" alt="" width="64" height="64">
+              <span class="option-texte"><strong>Bord découpé</strong><small>Le contour est entaillé en arrondis ou en lobes.</small></span>
+            </label>
+            <fieldset class="sous-options">
+              <legend>Précisez le bord découpé</legend>
+              <label class="option-illustree">
+                <input type="checkbox" name="bord-decoupe" value="crenele">
+                <img src="images/criteres/bord-crenele.svg" alt="" width="64" height="64">
+                <span class="option-texte"><strong>Crénelé</strong><small>Petites dents arrondies, séparées par des encoches.</small></span>
+              </label>
+              <label class="option-illustree">
+                <input type="checkbox" name="bord-decoupe" value="lobe">
+                <img src="images/criteres/bord-lobe.svg" alt="" width="64" height="64">
+                <span class="option-texte"><strong>Lobé</strong><small>Entailles profondes qui forment de grandes parties arrondies, les lobes (chêne).</small></span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="groupe-option">
+            <label class="option-illustree">
+              <input type="checkbox" name="bord" value="non-decoupe">
+              <img src="images/criteres/bord-dente.svg" alt="" width="64" height="64">
+              <span class="option-texte"><strong>Bord non découpé</strong><small>Le contour suit la forme de la feuille, sans entailles.</small></span>
+            </label>
+            <fieldset class="sous-options">
+              <legend>Précisez le bord non découpé</legend>
+              <label class="option-illustree">
+                <input type="checkbox" name="bord-non-decoupe" value="lisse">
+                <img src="images/criteres/bord-lisse.svg" alt="" width="64" height="64">
+                <span class="option-texte"><strong>Lisse</strong><small>Aucune dent : le bord est régulier.</small></span>
+              </label>
+              <label class="option-illustree">
+                <input type="checkbox" name="bord-non-decoupe" value="ondule">
+                <img src="images/criteres/bord-ondule.svg" alt="" width="64" height="64">
+                <span class="option-texte"><strong>Ondulé</strong><small>Le bord forme de douces vagues.</small></span>
+              </label>
+              <label class="option-illustree">
+                <input type="checkbox" name="bord-non-decoupe" value="dente">
+                <img src="images/criteres/bord-dente.svg" alt="" width="64" height="64">
+                <span class="option-texte"><strong>Denté</strong><small>Petites dents pointues, toutes de la même taille.</small></span>
+              </label>
+              <label class="option-illustree">
+                <input type="checkbox" name="bord-non-decoupe" value="doublement-dente">
+                <img src="images/criteres/bord-doublement-dente.svg" alt="" width="64" height="64">
+                <span class="option-texte"><strong>Doublement denté</strong><small>Grandes dents, elles-mêmes bordées de petites dents.</small></span>
+              </label>
+            </fieldset>
+          </div>
+        </fieldset>
+
+        <a class="btn-primaire dialogue-action" href="#criteres">Valider</a>
+      </div>
+    </section>
+
+    <!-- Boîte de dialogue : feuillage en hiver (étiquette persistant) -->
+    <section id="options-feuillage" class="dialogue-fond" aria-labelledby="titre-feuillage">
+      <div class="dialogue">
+        <header class="dialogue-entete">
+          <a class="dialogue-retour" href="#criteres" aria-label="Retour aux critères">←</a>
+          <h2 id="titre-feuillage">Feuillage en hiver</h2>
+          <a class="dialogue-fermer" href="#filtres" aria-label="Fermer sans appliquer">×</a>
+        </header>
+
+        <p class="aide-critere">En hiver, la plante garde-t-elle ses feuilles ou ses aiguilles ?</p>
+
+        <fieldset class="options">
+          <legend>Choisissez une ou plusieurs options</legend>
+          <label class="option-illustree">
+            <input type="checkbox" name="persistant" value="true">
+            <img src="images/criteres/persistant.svg" alt="" width="64" height="64">
+            <span class="option-texte"><strong>Persistant</strong><small>Reste vert toute l'année (épicéa, houx, buis…).</small></span>
+          </label>
+          <label class="option-illustree">
+            <input type="checkbox" name="persistant" value="false">
+            <img src="images/criteres/caduc.svg" alt="" width="64" height="64">
+            <span class="option-texte"><strong>Caduc</strong><small>Perd son feuillage en automne (hêtre, érable, mélèze…).</small></span>
+          </label>
+        </fieldset>
+
+        <a class="btn-primaire dialogue-action" href="#criteres">Valider</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-site">
+    <p>© 2026 — Axelle · Projet pédagogique réalisé dans le cadre du CPNV.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
