@@ -188,12 +188,19 @@ html {
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  /* s13 – mouvement 1 : le survol se fait en douceur (couleurs + halo) */
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
 }
 
-.btn-primaire:hover {
-  background-color: var(--color-text);
-  color: var(--color-accent);
+/* Survol réservé aux appareils qui ont vraiment un survol (souris) :
+   sur mobile, le doigt ne laisse pas le bouton « coincé » en noir. */
+@media (hover: hover) {
+  .btn-primaire:hover {
+    background-color: var(--color-text);
+    color: var(--color-accent);
+    /* Halo vert clair de la palette : « ceci se clique » */
+    box-shadow: 0 0 0 4px var(--color-accent);
+  }
 }
 
 .btn-primaire:active {
@@ -330,6 +337,8 @@ html {
   border-radius: var(--radius-card);
   background-color: var(--color-surface-alt);
   text-align: center;
+  /* s13 – mouvement 3 : le message (aucun résultat, erreur…) apparaît en fondu */
+  animation: apparaitre 0.25s ease-out;
 }
 
 .etat a {
@@ -354,12 +363,27 @@ html {
   font-weight: 600;
 }
 
+/* s13 : apparition douce (fondu + léger glissement vers le haut).
+   Joué une seule fois quand l'élément arrive dans la page, jamais en boucle. */
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .carte {
   overflow: hidden;
   background-color: var(--color-surface);
   border: var(--border);
   border-radius: var(--radius-card);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+  /* s13 – mouvement 2 : les cartes arrivent en fondu (« voici les résultats ») */
+  animation: apparaitre 0.25s ease-out;
 }
 
 .carte:hover {
@@ -884,5 +908,15 @@ body:has(.dialogue-fond:target) {
   .carte:hover,
   .btn-primaire:active {
     transform: none;
+  }
+
+  /* s13 : on coupe les trois micro-interactions */
+  .btn-primaire {
+    transition: none; /* mouvement 1 : le halo apparaît sans transition */
+  }
+
+  .carte,
+  .etat {
+    animation: none; /* mouvements 2 et 3 : cartes et messages s'affichent directement */
   }
 }
